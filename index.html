@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Телефонмен монтаж | Claude Code — онлайн-курс</title>
+<meta name="description" content="CapCut-та сағаттап отырмайсыз: видеоңызды Claude-қа бересіз, ол үзілістерді кесіп, субтитр мен анимация қосады. Телефонмен монтаж курсы.">
+<style>
+@font-face{font-family:Mont;src:url(fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Hand;src:url(fonts/KZScript.ttf)}
+:root{
+  --cream:#F4F1EA; --green:#5F8F1C; --green-d:#4A7313; --pink:#F096BC; --pink-l:#FBD5E5; --ink:#2B2B26;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:64px}
+body{font-family:Mont,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.hand{font-family:Hand,cursive;font-weight:400}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 16px;background:rgba(244,241,234,.86);backdrop-filter:blur(8px)}
+nav a{font-size:13px;font-weight:600;text-decoration:none;padding:7px 16px;border-radius:999px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06);transition:.2s}
+nav a:hover{background:var(--green);color:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.btn-g{background:var(--green);color:#fff}
+.btn-p{background:var(--pink);color:#fff}
+
+/* hero */
+.hero{position:relative;padding:40px 0 0}
+.hero-top{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.logo{position:relative;display:inline-block}
+.logo h1{font-weight:900;color:var(--green);font-size:clamp(64px,11vw,150px);line-height:.88;letter-spacing:-.045em}
+.logo .tag{position:absolute;top:-14px;left:44%;transform:rotate(-6deg);background:var(--pink);color:#fff;font-size:clamp(18px,2.4vw,30px);padding:2px 14px 4px;border-radius:4px;white-space:nowrap}
+.logo .sub{display:block;font-weight:800;font-size:clamp(18px,2.4vw,30px);color:var(--ink);letter-spacing:-.01em;margin-top:12px}
+.hero-txt p{font-size:16px;max-width:420px;margin-bottom:22px}
+.hero-txt .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:520px;margin-top:20px}
+.stage-btns{position:absolute;left:0;right:0;bottom:130px;display:flex;justify-content:space-between;align-items:center;z-index:8;pointer-events:none}
+.stage-btns .btn{pointer-events:auto;font-size:17px;padding:17px 32px;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.stage-btns .btn-g{transform:rotate(-3deg)}.stage-btns .btn-p{transform:rotate(3deg)}
+.stage-btns .btn:hover{transform:translateY(-3px) rotate(0)}
+.hero-photo{position:relative;width:min(520px,62vw);z-index:3;
+  filter:drop-shadow(0 0 0 #fff) drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 0 0 var(--pink)) drop-shadow(3px 0 0 var(--pink)) drop-shadow(-3px 0 0 var(--pink)) drop-shadow(0 -3px 0 var(--pink))}
+.doodle{position:absolute;z-index:4;text-align:center;color:var(--green)}
+.doodle .ico{width:74px;height:74px;margin:0 auto 4px}
+.doodle .hand{font-size:22px;color:var(--green)}
+.doodle svg.arr{position:absolute;width:80px;height:60px}
+.d1{left:8%;top:30px}.d2{left:2%;top:190px}.d3{right:8%;top:30px}.d4{right:2%;top:190px}
+.d1 .arr{right:-80px;top:70px}.d2 .arr{right:-90px;top:50px;transform:scaleY(-1)}
+.d3 .arr{left:-80px;top:70px;transform:scaleX(-1)}.d4 .arr{left:-90px;top:50px;transform:scale(-1,-1)}
+
+.wave{display:block;width:100%;height:90px;margin-bottom:-1px;position:relative;z-index:5}
+.hero .wave{margin-top:-70px}
+.wave-up{transform:scaleY(-1);margin:-1px 0 0}
+
+/* pink section */
+.pink{background:var(--pink);color:#fff;position:relative}
+.sec-title{font-weight:900;letter-spacing:-.04em;line-height:.95}
+.pink .sec-title{text-align:center;font-size:clamp(44px,6vw,72px);padding-top:30px}
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;padding:60px 0 90px}
+.note{position:relative;background:#F8F6F1;color:var(--ink);padding:38px 32px 30px;transform:rotate(-3deg);box-shadow:0 10px 30px rgba(0,0,0,.12);font-size:15px}
+.note::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,var(--pink) 0 10px,transparent 10px 16px);opacity:.7}
+.note p+p{margin-top:12px}
+.note b{color:var(--green)}
+.clip{position:absolute;top:-30px;right:40px;width:22px;height:60px;border:3px solid #C9B24A;border-radius:12px;border-bottom:0}
+.polas{position:relative;height:270px;margin-top:-10px}
+.pola{position:absolute;background:#fff;padding:10px 10px 36px;box-shadow:0 10px 24px rgba(0,0,0,.18);width:210px}
+.pola img{aspect-ratio:16/9;object-fit:cover}
+.pola .hand{position:absolute;bottom:6px;left:0;right:0;text-align:center;color:var(--ink);font-size:19px}
+.pola.p1{left:30px;top:40px;transform:rotate(-7deg)}
+.pola.p2{left:250px;top:10px;transform:rotate(6deg)}
+.frame{position:relative}
+.frame .main{border:10px solid #fff;box-shadow:0 14px 36px rgba(0,0,0,.18);transform:rotate(1.5deg)}
+.sticker{position:absolute;z-index:6;font-weight:900;font-size:18px;padding:8px 16px;border-radius:999px;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.15);white-space:nowrap}
+.st-g{background:var(--green);color:#fff}.st-c{background:#fff;color:var(--pink)}.st-y{background:#E9F57A;color:var(--green-d)}
+.s1{top:-24px;left:-30px;transform:rotate(-12deg)}.s2{top:-20px;right:-14px;transform:rotate(9deg)}.s3{bottom:-24px;left:40%;transform:rotate(-5deg)}
+
+/* lessons */
+.lessons{padding:90px 0 40px;position:relative}
+.head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.cream-title{color:var(--green);font-size:clamp(56px,8vw,104px)}
+.note-hand{color:var(--pink);font-size:clamp(24px,3vw,36px);transform:rotate(-4deg);position:relative}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.04),0 14px 30px rgba(95,143,28,.08);display:flex;flex-direction:column;transition:transform .25s}
+.card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.card .cover{background:var(--pink-l);padding:14px}
+.card .cover img{border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+.card .body{padding:18px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.num{align-self:flex-start;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--green);background:#EEF4E2;padding:4px 10px;border-radius:999px}
+.card h3{font-size:19px;font-weight:800;line-height:1.2}
+.card ul{list-style:none;font-size:14px;color:#5a5a52;display:grid;gap:4px}
+.card li::before{content:"✦ ";color:var(--pink)}
+.card.cta-card{background:var(--green);color:#fff;justify-content:center;align-items:flex-start;padding:34px;gap:16px}
+.cta-card h3{font-size:30px;font-weight:900;letter-spacing:-.03em}
+.cta-card p{opacity:.9;font-size:15px}
+.cta-card .btn{background:#fff;color:var(--green)}
+
+/* bonus */
+.bonus .sec-title{text-align:center;font-size:clamp(44px,6vw,72px);padding-top:20px}
+.bonus .lead{text-align:center;max-width:560px;margin:14px auto 0;font-size:17px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:50px 0 90px}
+.bcard{position:relative;background:#fff;color:var(--ink);border-radius:26px;padding:30px 30px 34px;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.bcard:nth-child(1){transform:rotate(-1.5deg)}.bcard:nth-child(2){transform:rotate(1.5deg)}
+.bcard .ico{width:64px;height:64px;margin-bottom:14px}
+.bcard h3{font-size:28px;font-weight:900;color:var(--green);letter-spacing:-.03em;margin-bottom:8px}
+.bcard ul{list-style:none;display:grid;gap:6px;font-size:15px;margin-top:12px}
+.bcard li::before{content:"✓ ";color:var(--pink);font-weight:900}
+.bcard .sticker{top:-18px;right:24px;transform:rotate(8deg)}
+
+/* need + for whom */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:90px 0 40px}
+.box{border-radius:26px;padding:34px}
+.box h2{font-size:clamp(32px,4vw,46px);font-weight:900;letter-spacing:-.035em;line-height:1;margin-bottom:22px}
+.box-w{background:#fff}.box-w h2{color:var(--green)}
+.box-g{background:var(--green);color:#fff}
+.checks{list-style:none;display:grid;gap:12px;font-size:16px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks .dot{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.box-g .dot{background:#fff;color:var(--green)}
+.checks small{display:block;opacity:.75;font-size:13px}
+
+/* steps */
+.how{padding:40px 0 60px}
+.how .cream-title{font-size:clamp(44px,6vw,80px);margin-bottom:34px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.step{position:relative;background:var(--pink-l);border-radius:26px;padding:30px 28px}
+.step::before{counter-increment:s;content:counter(s);font-weight:900;font-size:64px;line-height:1;color:var(--pink);display:block;margin-bottom:10px}
+.step h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.step p{font-size:15px;color:#5a5a52}
+.step .hand{position:absolute;right:20px;top:26px;color:var(--green);font-size:22px;transform:rotate(6deg)}
+
+/* author */
+.author{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:60px 28px 100px}
+.author .pola{position:relative;width:100%;max-width:360px;margin:0 auto;transform:rotate(-4deg);padding:14px 14px 56px}
+.author .pola img{aspect-ratio:1/1}
+.author .pola .hand{font-size:28px;bottom:12px}
+.author h2{font-size:clamp(40px,5vw,64px);color:var(--green);margin-bottom:18px}
+.author p{font-size:17px;max-width:560px}
+.author p+p{margin-top:12px}
+.ig{display:inline-flex;align-items:center;gap:12px;text-decoration:none;background:#fff;border-radius:999px;padding:6px 20px 6px 6px;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.ig img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)}
+.ig b{display:block;font-size:16px}.ig small{display:block;font-size:12px;color:#6c6c62}
+.ig-shot{display:block;max-width:560px;margin:0 auto;border-radius:22px;overflow:hidden;border:6px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.12);transform:rotate(-1.5deg);transition:transform .3s}
+.ig-shot:hover{transform:rotate(0) scale(1.02)}
+.facts{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.fact{background:#fff;border-radius:18px;padding:14px 20px}
+.fact b{display:block;font-size:28px;font-weight:900;color:var(--pink);line-height:1.1}
+.fact span{font-size:13px;color:#5a5a52}
+
+/* price */
+.price-sec .sec-title{text-align:center;font-size:clamp(44px,6vw,72px);padding-top:20px}
+.price{max-width:620px;margin:50px auto 0;background:#fff;color:var(--ink);border-radius:32px;padding:40px 40px 44px;text-align:center;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.14)}
+.price .sticker{top:-22px;left:50%;transform:translateX(-50%) rotate(-4deg)}
+.price .amount{font-weight:900;font-size:clamp(48px,7vw,76px);color:var(--green);letter-spacing:-.04em;line-height:1;margin:14px 0 4px}
+.price .old{color:#9a9a90;text-decoration:line-through;font-size:20px;font-weight:700}
+.price ul{list-style:none;text-align:left;display:grid;gap:10px;margin:28px auto;max-width:420px;font-size:16px}
+.price li::before{content:"✦ ";color:var(--pink);font-weight:900}
+.price .btn{font-size:18px;padding:18px 40px}
+.timer{display:inline-flex;gap:8px;align-items:center;background:var(--pink-l);color:var(--ink);border-radius:999px;padding:8px 18px;font-size:14px;margin-top:10px}
+.timer b{font-variant-numeric:tabular-nums;color:var(--green);font-size:18px}
+.price .small{font-size:13px;color:#8a8a80;margin-top:14px}
+.faq{max-width:760px;margin:0 auto;padding:70px 0 100px}
+.faq h2{text-align:center;font-size:clamp(36px,5vw,56px);font-weight:900;letter-spacing:-.04em;margin-bottom:28px}
+details{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);border-radius:20px;padding:18px 24px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;font-size:15px;opacity:.95}
+
+footer{padding:40px 0 50px;text-align:center;font-size:14px;color:#6c6c62}
+footer .logo-s{font-weight:900;color:var(--green);font-size:34px;letter-spacing:-.04em}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+.works{padding:50px 0 70px}
+.works .head-row{margin-bottom:30px}
+.reels{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.reel{position:relative;width:184px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:7px solid #fff;box-shadow:0 16px 34px rgba(0,0,0,.16);background:#222;cursor:pointer;transition:transform .3s}
+.reel:nth-child(odd){transform:rotate(-2.5deg)}.reel:nth-child(even){transform:rotate(2.5deg) translateY(18px)}
+.reel:hover{transform:rotate(0) scale(1.03)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel .snd{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:17px;box-shadow:0 4px 10px rgba(0,0,0,.2);pointer-events:none}
+.reel .lbl{position:absolute;left:10px;top:10px;background:var(--green);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;pointer-events:none}
+.pink .reel .lbl{background:var(--pink);border:2px solid #fff}
+.works-note{text-align:center;margin-top:44px;font-size:15px;color:#5a5a52}
+.pink .works-note{color:#fff}
+.students .sec-title{text-align:center;font-size:clamp(40px,6vw,68px);padding-top:20px}
+.students .lead{text-align:center;max-width:560px;margin:12px auto 40px;font-size:17px}
+.students .reels{padding-bottom:70px}
+@media (max-width:600px){
+  .reels{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 18px 30px;margin:0 -18px;gap:16px}
+  .reel{flex:none;width:62vw;scroll-snap-align:center}
+  .reel:nth-child(n){transform:none}
+}
+.gift{position:relative;display:flex;gap:28px;align-items:center;background:var(--green);color:#fff;border-radius:30px;padding:36px 40px;margin:-40px 0 90px;box-shadow:0 18px 36px rgba(0,0,0,.15);border:5px solid #fff}
+.gift .sticker{top:-22px;left:34px;transform:rotate(-6deg)}
+.gift-ico{flex:none;width:96px;height:96px;border-radius:50%;background:#E9F57A;color:var(--green-d);display:grid;place-items:center;font-size:52px;font-weight:900}
+.gift h3{font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-bottom:10px}
+.gift p{font-size:16px;opacity:.95;max-width:640px}
+.gift-note{margin-top:12px;display:inline-block;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px}
+@media (max-width:600px){.gift{flex-direction:column;align-items:flex-start;padding:34px 24px 28px}.gift-ico{width:64px;height:64px;font-size:34px}}
+@media (max-width:900px){
+  .hero-top{grid-template-columns:1fr;gap:20px;text-align:center}
+  .hero-txt p{margin:0 auto 22px}
+  .logo .tag{left:auto;right:-6px}
+  .hero-stage{min-height:0}
+  .hero-photo{width:min(460px,66vw)}
+  .stage-btns{bottom:90px}
+  .stage-btns .btn{font-size:15px;padding:14px 22px}
+  .d2,.d4{display:none}
+  .doodle .ico{width:52px;height:52px}.doodle .hand{font-size:17px}.doodle svg.arr{display:none}
+  .d1{left:0;top:10px}.d2{left:0;top:190px}.d3{right:0;top:10px}.d4{right:0;top:190px}
+  .about,.author,.two,.bgrid{grid-template-columns:1fr}
+  .grid,.steps{grid-template-columns:1fr 1fr}
+  .polas{height:240px}.pola{width:170px}.pola.p2{left:auto;right:10px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:8px}
+  nav a{flex:none}
+  .grid,.steps{grid-template-columns:1fr}
+  .hero-stage{margin-top:4px}
+  .stage-btns{position:static;flex-direction:column;gap:10px;margin-bottom:78px}
+  .stage-btns .btn{transform:none!important;min-width:220px;justify-content:center}
+  .hero-photo{width:84vw}
+  .d1,.d3{top:128px}
+  .doodle .ico{width:42px;height:42px}.doodle .hand{font-size:16px}
+  .hero .wave{margin-top:-40px}
+  .sticker{font-size:14px;padding:6px 12px}
+  .s1{left:-6px}.s2{right:-6px}
+  .price{padding:34px 22px}
+  .wave{height:50px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#about">Курс туралы</a>
+  <a href="#lessons">Сабақтар</a>
+  <a href="#works">Видеолар</a>
+  <a href="#bonus">Бонус</a>
+  <a href="#author">Автор</a>
+  <a href="#price">Бағасы</a>
+  <a href="#faq">Сұрақтар</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="logo">
+        <span class="tag hand">онлайн-курс</span>
+        <h1>монтаж</h1>
+        <span class="sub">телефонмен · Claude Code</span>
+      </div>
+      <div class="hero-txt">
+        <p>CapCut-та сағаттап отырмайсыз. Видеоңызды Claude-қа бересіз, ол үзілістерді кесіп, субтитр мен анимация қосады. Компьютер керек емес: бәрі телефонда.</p>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="stage-btns">
+        <a class="btn btn-g" href="#price">Курсқа жазылу →</a>
+        <a class="btn btn-p" href="#lessons">Сабақтарды көру ↓</a>
+      </div>
+      <div class="doodle d1">
+        <svg class="ico" viewBox="0 0 80 80"><rect x="14" y="20" width="52" height="40" rx="8" fill="#FBD5E5" stroke="#4A7313" stroke-width="3"/><rect x="20" y="44" width="40" height="8" rx="3" fill="#fff" stroke="#4A7313" stroke-width="2.5"/><path d="M24 30h20M24 36h28" stroke="#4A7313" stroke-width="3" stroke-linecap="round"/></svg>
+        <div class="hand">субтитр</div>
+        <svg class="arr" viewBox="0 0 80 60"><path d="M4 8 C30 10 52 24 70 50" fill="none" stroke="#5F8F1C" stroke-width="2.5" stroke-linecap="round"/><path d="M62 48l9 4 1-10" fill="none" stroke="#5F8F1C" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="doodle d2">
+        <svg class="ico" viewBox="0 0 80 80"><circle cx="24" cy="56" r="10" fill="#FBD5E5" stroke="#4A7313" stroke-width="3"/><circle cx="56" cy="56" r="10" fill="#FBD5E5" stroke="#4A7313" stroke-width="3"/><path d="M30 48 58 14M50 48 22 14" stroke="#4A7313" stroke-width="4" stroke-linecap="round"/></svg>
+        <div class="hand">үзілістерді кесу</div>
+        <svg class="arr" viewBox="0 0 80 60"><path d="M4 8 C30 10 52 24 70 50" fill="none" stroke="#5F8F1C" stroke-width="2.5" stroke-linecap="round"/><path d="M62 48l9 4 1-10" fill="none" stroke="#5F8F1C" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="doodle d3">
+        <svg class="ico" viewBox="0 0 80 80"><path d="M40 8l7 22 22 2-17 14 6 22-18-12-18 12 6-22L11 32l22-2z" fill="#E9F57A" stroke="#4A7313" stroke-width="3" stroke-linejoin="round"/></svg>
+        <div class="hand">анимация</div>
+        <svg class="arr" viewBox="0 0 80 60"><path d="M4 8 C30 10 52 24 70 50" fill="none" stroke="#5F8F1C" stroke-width="2.5" stroke-linecap="round"/><path d="M62 48l9 4 1-10" fill="none" stroke="#5F8F1C" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="doodle d4">
+        <svg class="ico" viewBox="0 0 80 80"><rect x="24" y="8" width="34" height="62" rx="8" fill="#fff" stroke="#4A7313" stroke-width="3"/><rect x="29" y="16" width="24" height="40" rx="3" fill="#FBD5E5"/><path d="M37 30v12l10-6z" fill="#5F8F1C"/></svg>
+        <div class="hand">бәрі телефонда</div>
+        <svg class="arr" viewBox="0 0 80 60"><path d="M4 8 C30 10 52 24 70 50" fill="none" stroke="#5F8F1C" stroke-width="2.5" stroke-linecap="round"/><path d="M62 48l9 4 1-10" fill="none" stroke="#5F8F1C" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <img class="hero-photo" src="img/hero.png" alt="Курс авторы микрофонмен">
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 50 C120 10 220 80 360 46 S600 6 760 44 1040 86 1200 40 1380 20 1440 36 V90 H0Z" fill="#F096BC"/></svg>
+</header>
+
+<!-- ABOUT -->
+<section class="pink" id="about">
+  <div class="wrap">
+    <h2 class="sec-title rv">курс туралы</h2>
+    <div class="about">
+      <div class="rv">
+        <div class="note">
+          <span class="clip"></span>
+          <p><b>Телефонмен монтаж</b> — видеоны өзіңіз отырып қимай-ақ, Claude Code-қа тапсырма беріп монтаждауды үйрететін қысқа практикалық курс.</p>
+          <p>Сіз тек видеоны түсіресіз. Үзілістерді кесу, субтитр жазу, музыка мен анимация қосу Claude-тың жұмысы. Ал ұнамаған жерін жай сөзбен түзеттіресіз.</p>
+          <p>Сабақтар ретімен құрылған. Соңына дейін көрсеңіз, бірінші монтажыңызды өзіңіз жасайсыз.</p>
+        </div>
+        <div class="polas">
+          <div class="pola p1"><img src="img/c2.jpg" alt="Бір рет баптау сабағы"><span class="hand">бір рет баптау</span></div>
+          <div class="pola p2"><img src="img/c4.jpg" alt="Правка беру сабағы"><span class="hand">правка беру</span></div>
+        </div>
+      </div>
+      <div class="frame rv">
+        <span class="sticker st-g s1">CapCut-сыз</span>
+        <span class="sticker st-c s2">тек телефон</span>
+        <img class="main" src="img/c3.jpg" alt="Бірінші монтаж сабағы">
+        <span class="sticker st-y s3">Claude монтаждайды ✦</span>
+      </div>
+    </div>
+  </div>
+  <svg class="wave wave-up" viewBox="0 0 1440 90" preserveAspectRatio="none" style="background:var(--cream)"><path d="M0 50 C120 10 220 80 360 46 S600 6 760 44 1040 86 1200 40 1380 20 1440 36 V90 H0Z" fill="#F096BC"/></svg>
+</section>
+
+<!-- LESSONS -->
+<section class="lessons" id="lessons">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 class="sec-title cream-title rv">Сабақтар</h2>
+      <span class="note-hand hand rv">барлығы 7 сабақ ↓</span>
+    </div>
+    <div class="grid">
+      <article class="card rv">
+        <div class="cover"><img src="img/c0.jpg" alt="Кіріспе"></div>
+        <div class="body">
+          <span class="num">Кіріспе</span>
+          <h3>Claude Code деген не?</h3>
+          <ul><li>Курс кімге арналған</li><li>Курстың жоспары</li><li>Claude видеоны қалай монтаждайды</li></ul>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="cover"><img src="img/c1.jpg" alt="1-сабақ"></div>
+        <div class="body">
+          <span class="num">1-сабақ</span>
+          <h3>Жүктеу және авторизациялау</h3>
+          <ul><li>Керек қосымшаларды орнату</li><li>Аккаунтқа кіру</li><li>Бәрі дұрыс істейтінін тексеру</li></ul>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="cover"><img src="img/c2.jpg" alt="2-сабақ"></div>
+        <div class="body">
+          <span class="num">2-сабақ</span>
+          <h3>Бір рет баптау</h3>
+          <ul><li>Claude-ты монтажға дайындау</li><li>Авторлық скилді қосу</li><li>Бір рет жасалады, қайталамайсыз</li></ul>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="cover"><img src="img/c3.jpg" alt="3-сабақ"></div>
+        <div class="body">
+          <span class="num">3-сабақ</span>
+          <h3>Бірінші монтаж</h3>
+          <ul><li>Видеоны Claude-қа беру</li><li>Музыка мен шрифт қосу</li><li>Дұрыс тапсырма жазу</li></ul>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="cover"><img src="img/c4.jpg" alt="4-сабақ"></div>
+        <div class="body">
+          <span class="num">4-сабақ</span>
+          <h3>Правка беру</h3>
+          <ul><li>Дайын видеоны бағалау</li><li>Жай сөзбен түзету сұрау</li><li>Дайын видеоны сақтау</li></ul>
+        </div>
+      </article>
+      <article class="card cta-card rv">
+        <span class="hand" style="font-size:24px">барлығы 7 сабақ</span>
+        <h3>Бәрін бірден ашу</h3>
+        <p>5 сабақ + 2 бонус сабақ = <b>7 сабақ</b>. Жаңа сабақтар қосылған сайын тегін ашылады. Авторлық скилмен бірге бір төлеммен: <b>4 990 ₸</b> (24 сағат ішінде).</p>
+        <a class="btn" href="#price">Курсқа жазылу →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="how">
+  <div class="wrap">
+    <h2 class="sec-title cream-title rv">Қалай жұмыс істейді</h2>
+    <div class="steps">
+      <div class="step rv"><span class="hand">5 минут</span><h3>Видеоны түсіресіз</h3><p>Телефонға өзіңізді жазып аласыз. Арнайы техника керек емес.</p></div>
+      <div class="step rv"><span class="hand">1 сөйлем</span><h3>Claude-қа тапсырма бересіз</h3><p>«Мына видеоны менің стилімде монтажда, субтитр қой, паузаларды қи».</p></div>
+      <div class="step rv"><span class="hand">дайын!</span><h3>Дайын видеоны аласыз</h3><p>Ұнамаса, жай сөзбен түзеттіресіз: «Субтитрді үлкейт», «Басына жазу қой».</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 class="sec-title cream-title rv">Claude монтаждаған видеоларым</h2>
+      <span class="note-hand hand rv">дыбысын қосу үшін басыңыз ↓</span>
+    </div>
+    <div class="reels">
+        <div class="reel rv"><video src="video/m1.mp4" poster="video/m1.jpg" muted loop playsinline preload="none"></video><span class="lbl">Claude ✦</span><span class="snd">🔇</span></div>
+        <div class="reel rv"><video src="video/m2.mp4" poster="video/m2.jpg" muted loop playsinline preload="none"></video><span class="lbl">Claude ✦</span><span class="snd">🔇</span></div>
+        <div class="reel rv"><video src="video/m3.mp4" poster="video/m3.jpg" muted loop playsinline preload="none"></video><span class="lbl">Claude ✦</span><span class="snd">🔇</span></div>
+        <div class="reel rv"><video src="video/m4.mp4" poster="video/m4.jpg" muted loop playsinline preload="none"></video><span class="lbl">Claude ✦</span><span class="snd">🔇</span></div>
+        <div class="reel rv"><video src="video/m5.mp4" poster="video/m5.jpg" muted loop playsinline preload="none"></video><span class="lbl">Claude ✦</span><span class="snd">🔇</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENTS -->
+<section class="pink students" id="students">
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" style="background:var(--cream)"><path d="M0 50 C120 10 220 80 360 46 S600 6 760 44 1040 86 1200 40 1380 20 1440 36 V90 H0Z" fill="#F096BC"/></svg>
+  <div class="wrap">
+    <h2 class="sec-title rv">оқушыларымның жұмыстары</h2>
+    <p class="lead rv">Менің оқуымнан өткен оқушылардың өздері монтаждаған видеолары.</p>
+    <div class="reels">
+        <div class="reel rv"><video src="video/s1.mp4" poster="video/s1.jpg" muted loop playsinline preload="none"></video><span class="lbl">оқушы</span><span class="snd">🔇</span></div>
+        <div class="reel rv"><video src="video/s2.mp4" poster="video/s2.jpg" muted loop playsinline preload="none"></video><span class="lbl">оқушы</span><span class="snd">🔇</span></div>
+        <div class="reel rv"><video src="video/s3.mp4" poster="video/s3.jpg" muted loop playsinline preload="none"></video><span class="lbl">оқушы</span><span class="snd">🔇</span></div>
+        <div class="reel rv"><video src="video/s4.mp4" poster="video/s4.jpg" muted loop playsinline preload="none"></video><span class="lbl">оқушы</span><span class="snd">🔇</span></div>
+    </div>
+  </div>
+  <svg class="wave wave-up" viewBox="0 0 1440 90" preserveAspectRatio="none" style="background:var(--cream)"><path d="M0 50 C120 10 220 80 360 46 S600 6 760 44 1040 86 1200 40 1380 20 1440 36 V90 H0Z" fill="#F096BC"/></svg>
+</section>
+
+<!-- FOR WHOM / NEED -->
+<section>
+  <div class="wrap two">
+    <div class="box box-w rv">
+      <h2>Курс кімге арналған</h2>
+      <ul class="checks">
+        <li><span class="dot">✓</span><span>Reels пен TikTok-қа видео шығаратын блогерлерге</span></li>
+        <li><span class="dot">✓</span><span>Монтажға уақыты жоқ сарапшылар мен кәсіпкерлерге</span></li>
+        <li><span class="dot">✓</span><span>CapCut-ты үйренгісі келмейтіндерге</span></li>
+        <li><span class="dot">✓</span><span>Компьютері жоқ, бәрін телефоннан жасайтындарға</span></li>
+      </ul>
+    </div>
+    <div class="box box-g rv">
+      <h2>Курсқа не керек</h2>
+      <ul class="checks">
+        <li><span class="dot">1</span><span>Claude Pro жазылымы — <b>айына $20</b><small>курстағы жалғыз ақылы нәрсе</small></span></li>
+        <li><span class="dot">2</span><span>Телефон<small>компьютер керек емес</small></span></li>
+        <li><span class="dot">3</span><span>Қалғанының бәрі — <b>тегін</b><small>не керек екенін сабақта қадам-қадаммен көрсетемін</small></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="pink bonus" id="bonus">
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" style="background:var(--cream)"><path d="M0 50 C120 10 220 80 360 46 S600 6 760 44 1040 86 1200 40 1380 20 1440 36 V90 H0Z" fill="#F096BC"/></svg>
+  <div class="wrap">
+    <h2 class="sec-title rv">бонус сабақтар</h2>
+    <p class="lead rv">Монтажды меңгерген соң, Claude-пен тағы екі нәрсе жасауды үйренесіз.</p>
+    <div class="bgrid">
+      <div class="bcard rv">
+        <span class="sticker st-g">БОНУС 1</span>
+        <svg class="ico" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="40" rx="6" fill="#FBD5E5" stroke="#4A7313" stroke-width="3"/><path d="M6 20h52" stroke="#4A7313" stroke-width="3"/><circle cx="13" cy="15" r="2" fill="#4A7313"/><circle cx="20" cy="15" r="2" fill="#4A7313"/><rect x="14" y="27" width="18" height="14" rx="3" fill="#5F8F1C"/><path d="M38 29h12M38 35h12M38 41h8" stroke="#4A7313" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Сайт жасау</h3>
+        <p>Код жазбай, Claude-қа айтып өз сайтыңызды жасайсыз. Дәл осы сайт сияқты.</p>
+        <ul><li>Сайттың құрылымы мен мәтіні</li><li>Дизайнды референс бойынша жасату</li><li>Интернетке шығару</li></ul>
+      </div>
+      <div class="bcard rv">
+        <span class="sticker st-c">БОНУС 2</span>
+        <svg class="ico" viewBox="0 0 64 64"><rect x="18" y="8" width="34" height="44" rx="5" fill="#fff" stroke="#4A7313" stroke-width="3" transform="rotate(8 35 30)"/><rect x="12" y="12" width="34" height="44" rx="5" fill="#FBD5E5" stroke="#4A7313" stroke-width="3"/><path d="M19 24h20M19 31h20M19 38h12" stroke="#4A7313" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Пост-карусель жасау</h3>
+        <p>Instagram-ға карусельді Claude-пен бірнеше минутта жасайсыз.</p>
+        <ul><li>Слайдтардың мәтіні</li><li>Бірыңғай стильдегі дизайн</li><li>Телефонға дайын суреттер</li></ul>
+      </div>
+    </div>
+    <div class="gift rv">
+      <span class="sticker st-y">СЫЙЛЫҚ 🎁</span>
+      <div class="gift-ico">✦</div>
+      <div>
+        <h3>Менің авторлық монтаж скилім</h3>
+        <p>Claude-қа менің монтаж стилімді үйрететін дайын скилл. Қосқаннан кейін Claude видеоларыңызды бірден менің стилімде монтаждайды: субтитрі, анимациясы, қарқыны бәрі дайын.</p>
+        <p class="gift-note"><b>Тегін</b> · тек курсты сатып алғандарға</p>
+      </div>
+    </div>
+  </div>
+  <svg class="wave wave-up" viewBox="0 0 1440 90" preserveAspectRatio="none" style="background:var(--cream)"><path d="M0 50 C120 10 220 80 360 46 S600 6 760 44 1040 86 1200 40 1380 20 1440 36 V90 H0Z" fill="#F096BC"/></svg>
+</section>
+
+<!-- AUTHOR -->
+<section id="author">
+  <div class="wrap author">
+    <div class="rv">
+      <a class="ig-shot" href="https://www.instagram.com/aqoakhmetova/" target="_blank" rel="noopener"><img src="img/insta.jpg" alt="Instagram парақшам: @aqoakhmetova"></a>
+    </div>
+    <div class="rv">
+      <h2 class="sec-title">Сәлем!</h2>
+      
+      <p>Мен рилсмейкермін, видео түсіріп, монтаждауды үйретемін. Бұрын видеоларымды CapCut-та сағаттап монтаждайтынмын. Қазір видеоны түсіремін де, монтажын Claude-қа тапсырамын.</p>
+      <p>Бұл курста сол жолды басынан аяғына дейін, телефонмен, қазақ тілінде көрсетемін. Бағдарламалау білу керек емес: бәрін бірге, қадам-қадаммен жасаймыз.</p>
+      <div class="facts">
+        <div class="fact"><b>2 300+</b><span>Instagram-дағы оқырман</span></div>
+        <div class="fact"><b>7</b><span>сабақ</span></div>
+      </div>
+      <a class="btn btn-p" style="margin-top:22px" href="https://www.instagram.com/aqoakhmetova/" target="_blank" rel="noopener">Instagram парақшам →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE + FAQ -->
+<section class="pink price-sec" id="price">
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" style="background:var(--cream)"><path d="M0 50 C120 10 220 80 360 46 S600 6 760 44 1040 86 1200 40 1380 20 1440 36 V90 H0Z" fill="#F096BC"/></svg>
+  <div class="wrap">
+    <h2 class="sec-title rv">бағасы</h2>
+    <div class="price rv">
+      <span class="sticker st-g">−50% · 24 сағат</span>
+      <div class="old" id="oldp">9 990 ₸</div>
+      <div class="amount" id="amt">4 990 ₸</div>
+      <div class="timer" id="timer"><span>Жеңілдік бітуіне:</span> <b id="tleft">24:00:00</b></div>
+      <ul>
+        <li><b>Барлығы 7 сабақ:</b> кіріспе + 4 сабақ + 2 бонус</li>
+        <li>🎁 Авторлық монтаж скилім — тегін</li>
+        <li>Бонус сабақ: Сайт жасау</li>
+        <li>Бонус сабақ: Пост-карусель жасау</li>
+        <li>Курстың Telegram арнасына кіру</li>
+        <li><b>Жаңа сабақтар қосылған сайын — тегін.</b> Бір рет төлейсіз, кейін қосылатын сабақтардың бәрі сізге де ашылады</li>
+      </ul>
+      <a class="btn btn-g" href="https://wa.me/message/W4E5QQRINSZJN1" target="_blank" rel="noopener">WhatsApp арқылы жазылу</a>
+      <p class="small">Курстың негізгі бағасы 9 990 ₸. 24 сағат ішінде төлегендерге 50% жеңілдік: 4 990 ₸.<br>Төлемнен кейін курстың Telegram арнасына сілтеме жіберемін.</p>
+    </div>
+
+    <div class="faq" id="faq">
+      <h2 class="rv">Сұрақтар</h2>
+      <details class="rv"><summary>Компьютер керек пе?</summary><p>Жоқ. Курстағы барлық әрекет телефонда жасалады.</p></details>
+      <details class="rv"><summary>Монтаж немесе бағдарламалау білу керек пе?</summary><p>Керек емес. Claude-қа жай сөзбен жазасыз, қалғанын ол жасайды. Баптауды бір рет, менімен бірге қадам-қадаммен жасайсыз.</p></details>
+      <details class="rv"><summary>Claude Pro жазылымы міндетті ме?</summary><p>Иә, видеоны монтаждау үшін Claude Code керек, ол Pro жазылымымен ашылады (айына $20). Курстағы қалған нәрселердің бәрі тегін. Қалай қосу керегін сабақта көрсетемін.</p></details>
+      <details class="rv"><summary>Курста неше сабақ бар? Жаңа сабақтар ақылы ма?</summary><p>Барлығы 7 сабақ: кіріспе, 4 негізгі сабақ және 2 бонус сабақ. Курсқа жаңа сабақтар қосылып отырады. Олар курсты сатып алғандарға тегін беріледі, қосымша төлемейсіз.</p></details>
+      <details class="rv"><summary>Сабақтар қай тілде?</summary><p>Барлық сабақ қазақ тілінде.</p></details>
+      <details class="rv"><summary>Сабақтарға қанша уақыт кіре аламын?</summary><p>Сабақтар Telegram арнасында тұрады, кез келген уақытта қайта көре аласыз.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo-s">монтаж</div>
+  <p>Телефонмен монтаж | Claude Code</p>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+(function(){
+  const KEY='montazh_offer_start', DAY=864e5;
+  let start=Date.now();
+  try{const v=+localStorage.getItem(KEY); if(v&&v<=Date.now()) start=v; else localStorage.setItem(KEY,start)}catch(e){}
+  const el=document.getElementById('tleft'), t=document.getElementById('timer');
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    const left=start+DAY-Date.now();
+    if(left<=0){
+      t.innerHTML='<span>Жеңілдік мерзімі аяқталды</span>';
+      document.getElementById('amt').textContent='9 990 ₸';
+      document.getElementById('oldp').style.display='none';
+      return;
+    }
+    const h=Math.floor(left/36e5), m=Math.floor(left%36e5/6e4), s=Math.floor(left%6e4/1e3);
+    el.textContent=pad(h)+':'+pad(m)+':'+pad(s);
+    setTimeout(tick,1000);
+  }
+  tick();
+})();
+
+(function(){
+  const vids=[...document.querySelectorAll('.reel video')];
+  const vis=new IntersectionObserver(es=>es.forEach(e=>{
+    const v=e.target;
+    if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}
+    else{v.pause(); if(!v.muted){v.muted=true;v.parentNode.querySelector('.snd').textContent='🔇'}}
+  }),{threshold:.35});
+  vids.forEach(v=>vis.observe(v));
+  document.querySelectorAll('.reel').forEach(r=>r.addEventListener('click',()=>{
+    const v=r.querySelector('video'), on=v.muted;
+    vids.forEach(o=>{o.muted=true;o.parentNode.querySelector('.snd').textContent='🔇'});
+    if(on){v.muted=false;v.currentTime=0;r.querySelector('.snd').textContent='🔊'}
+    v.play().catch(()=>{});
+  }));
+})();
+</script>
+</body>
+</html>
